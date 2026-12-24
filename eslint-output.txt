@@ -1,0 +1,38 @@
+﻿
+C:\Users\Timmy\Desktop\careerfest-2026\components\DPGenerator.tsx
+   25:5    error    Error: Cannot access variable before it is declared
+
+`drawDP` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\Timmy\Desktop\careerfest-2026\components\DPGenerator.tsx:25:5
+  23 |   // Preload template on mount and whenever name/image changes
+  24 |   useEffect(() => {
+> 25 |     drawDP();
+     |     ^^^^^^ `drawDP` accessed before it is declared
+  26 |   }, [image, name]);
+  27 |
+  28 |   const drawDP = () => {
+
+C:\Users\Timmy\Desktop\careerfest-2026\components\DPGenerator.tsx:28:3
+  26 |   }, [image, name]);
+  27 |
+> 28 |   const drawDP = () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^
+> 29 |     const canvas = canvasRef.current;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 30 |     if (!canvas) return;
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 86 |     };
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 87 |   };
+     | ^^^^^ `drawDP` is declared here
+  88 |
+  89 |   const drawName = (ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) => {
+  90 |     if (!name) return;  react-hooks/immutability
+   26:6    warning  React Hook useEffect has a missing dependency: 'drawDP'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   react-hooks/exhaustive-deps
+  142:101  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react/no-unescaped-entities
+  195:19   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @next/next/no-img-element
+
+Γ£û 4 problems (2 errors, 2 warnings)
+
